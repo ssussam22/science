@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>SI 기본 단위 마스터 게임</title>
+    <style>
+        body { font-family: 'Malgun Gothic', sans-serif; text-align: center; background-color: #f0f4f8; padding: 50px; }
+        #game-container { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); display: inline-block; }
+        .unit-btn { padding: 10px 20px; margin: 5px; font-size: 18px; cursor: pointer; border: 2px solid #3498db; border-radius: 5px; background: white; }
+        .unit-btn:hover { background: #3498db; color: white; }
+        #message { margin-top: 20px; font-weight: bold; font-size: 20px; }
+    </style>
+</head>
+<body>
+    <div id="game-container">
+        <h1>🎓 SI 기본 단위 마스터</h1>
+        <p id="question-text">준비되셨나요?</p>
+        <div id="buttons"></div>
+        <p id="message"></p>
+        <p id="score">점수: 0</p>
+    </div>
+
+    <script>
+        const quizData = [
+            { q: "길이의 기본 단위 기호는?", a: "m" },
+            { q: "질량의 기본 단위 기호는? (접두어 주의!)", a: "kg" },
+            { q: "시간의 기본 단위 기호는?", a: "s" },
+            { q: "전류의 기본 단위 기호는? (대문자 주의!)", a: "A" },
+            { q: "온도의 기본 단위 기호는? (대문자 주의!)", a: "K" },
+            { q: "물질량의 기본 단위 기호는?", a: "mol" },
+            { q: "광도의 기본 단위 기호는?", a: "cd" }
+        ];
+
+        let currentIdx = 0;
+        let score = 0;
+        const btns = ["m", "kg", "s", "A", "K", "mol", "cd", "g", "a", "k"]; // 함정 카드 포함
+
+        function loadQuiz() {
+            if(currentIdx >= quizData.length) {
+                document.getElementById('question-text').innerText = "축하합니다! 모든 단위를 마스터했습니다.";
+                document.getElementById('buttons').innerHTML = "";
+                return;
+            }
+            document.getElementById('question-text').innerText = quizData[currentIdx].q;
+            const btnContainer = document.getElementById('buttons');
+            btnContainer.innerHTML = "";
+            btns.sort(() => Math.random() - 0.5).forEach(unit => {
+                const btn = document.createElement('button');
+                btn.className = 'unit-btn';
+                btn.innerText = unit;
+                btn.onclick = () => checkAns(unit);
+                btnContainer.appendChild(btn);
+            });
+        }
+
+        function checkAns(unit) {
+            if(unit === quizData[currentIdx].a) {
+                score += 10;
+                document.getElementById('message').innerText = "정답입니다! 🎉";
+                document.getElementById('message').style.color = "blue";
+                currentIdx++;
+                setTimeout(() => { document.getElementById('message').innerText = ""; loadQuiz(); }, 1000);
+            } else {
+                document.getElementById('message').innerText = "틀렸습니다. 대소문자와 기호를 확인하세요! ❌";
+                document.getElementById('message').style.color = "red";
+            }
+            document.getElementById('score').innerText = `점수: ${score}`;
+        }
+        loadQuiz();
+    </script>
+</body>
+</html>
